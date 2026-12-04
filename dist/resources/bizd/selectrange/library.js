@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/Lib","sap/ui/core/library","sap/m/library"],function(e){"use strict";var i=e.init({apiVersion:2,name:"bizd.selectrange",version:"1.0.0",dependencies:["sap.ui.core","sap.m"],types:[],interfaces:[],controls:["bizd.selectrange.SelectRangePicker"],elements:[]});return i});
+//# sourceMappingURL=library.js.map

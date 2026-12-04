@@ -1,0 +1,35 @@
+{
+  "name": "@bizd/selectrange",
+  "version": "1.0.0",
+  "description": "SAPUI5 single-field From/To selection range picker (bizd.selectrange.SelectRangePicker): code - name display, Value Help, and Clear/Cancel/Apply in one field.",
+  "license": "UNLICENSED",
+  "keywords": [
+    "ui5",
+    "sapui5",
+    "openui5",
+    "ui5-library",
+    "range-picker",
+    "select-range"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vanna96/bizd-selectrange.git"
+  },
+  "files": [
+    "dist/resources/",
+    "src/",
+    "ui5.yaml",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "ui5 serve -o test-resources/bizd/selectrange/SelectRangePicker.html",
+    "build": "ui5 build --clean-dest --dest dist",
+    "sync:app": "node scripts/sync-app.js ../Biz-Service-App/webapp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^3.11.13"
+  }
+}

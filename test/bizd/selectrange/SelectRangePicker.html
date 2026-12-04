@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>bizd.selectrange — SelectRangePicker demo</title>
+    <!-- `npm start` serves this page with the library sources -->
+    <script id="sap-ui-bootstrap"
+        src="../../../resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-libs="sap.m"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"></script>
+    <script>
+        sap.ui.require([
+            "sap/ui/core/mvc/XMLView",
+            "sap/m/SelectDialog",
+            "sap/m/StandardListItem",
+            "sap/ui/model/json/JSONModel"
+        ], function (XMLView, SelectDialog, StandardListItem, JSONModel) {
+            var aCustomers = [
+                { code: "91", name: "Test2" },
+                { code: "C0001", name: "Acme Corp" },
+                { code: "C0010", name: "Beta Trading" },
+                { code: "C0077", name: "Gamma Logistics" },
+                { code: "c001", name: "c001" }
+            ];
+
+            XMLView.create({
+                definition:
+                    '<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns:sr="bizd.selectrange">' +
+                    '  <m:VBox class="sapUiMediumMargin" width="28rem">' +
+                    '    <m:Label text="Customer Code" design="Bold" labelFor="customerPicker"/>' +
+                    '    <sr:SelectRangePicker id="customerPicker"' +
+                    '        popupTitle="Customer Code Range"' +
+                    '        fromLabel="From Customer"' +
+                    '        toLabel="To Customer"' +
+                    '        fromPlaceholder="Select From Customer"' +
+                    '        toPlaceholder="Select To Customer"/>' +
+                    '    <m:Text id="out" class="sapUiSmallMarginTop"/>' +
+                    '  </m:VBox>' +
+                    '</mvc:View>'
+            }).then(function (oView) {
+                var oPicker = oView.byId("customerPicker");
+                var fnShow = function () {
+                    oView.byId("out").setText("getRange(): " + JSON.stringify(oPicker.getRange()));
+                };
+                oPicker.attachChange(fnShow);
+                oPicker.attachRangeValueHelpRequest(function (oEvent) {
+                    var sTarget = oEvent.getParameter("target");
+                    var oDlg = new SelectDialog({
+                        title: sTarget === "from" ? "Select From Customer" : "Select To Customer",
+                        items: {
+                            path: "/",
+                            template: new StandardListItem({ title: "{code}", description: "{name}" })
+                        },
+                        confirm: function (oEv) {
+                            var oItem = oEv.getParameter("selectedItem");
+                            if (oItem) {
+                                var oCtx = oItem.getBindingContext().getObject();
+                                oPicker.setDraftValue(sTarget, oCtx.code, oCtx.name);
+                            }
+                            oDlg.destroy();
+                        },
+                        cancel: function () { oDlg.destroy(); }
+                    });
+                    oDlg.setModel(new JSONModel(aCustomers));
+                    oDlg.open();
+                });
+                fnShow();
+                oView.placeAt("content");
+            });
+        });
+    </script>
+</head>
+<body class="sapUiBody">
+    <div id="content"></div>
+</body>
+</html>
